@@ -22,6 +22,7 @@ Reference guides the skill follows:
 - [`contact-finding.md`](skills/find-customers/references/contact-finding.md): where to find published emails, phone and WhatsApp numbers, in order
 - [`social-posts.md`](skills/find-customers/references/social-posts.md): platform menu, post format and reach rules for each platform
 - [`lead-history.md`](skills/find-customers/references/lead-history.md): how the skill makes sure you never get the same lead twice
+- [`similar-companies.md`](skills/find-customers/references/similar-companies.md): how `drs-similar` finds companies like one you name, near it
 - [`scripts/lead_history.py`](skills/find-customers/scripts/lead_history.py): the lookup script the history uses
 
 ## Install
@@ -80,6 +81,7 @@ Type a command followed by your website and target country. In **Claude Code** t
 | `/drs:posts example.com India` | `drs-posts example.com India` | Social posts, reach tips and a 4-week calendar |
 | `/drs:platforms example.com India` | `drs-platforms example.com India` | 10 suggested social platforms to choose from |
 | `/drs:more 10 Mumbai` | `drs-more 10 Mumbai` | More leads after a run, skipping ones already found |
+| `/drs:similar "XYZ Pvt Ltd" Pune` | `drs-similar "XYZ Pvt Ltd" Pune` | Active companies like the one you name, near it, as prospects for your business |
 | `/drs:history` | `drs-history` | How many leads you've received, and where your history files are. Add `folder <path>` to change the folder |
 
 Plain words work too: *"Find customers in India for example.com"*. If you leave out the website or country, it asks.
@@ -97,6 +99,8 @@ Add any of these after a command:
 | `ind:` | industry focus | `ind:manufacturing` | worked out from your website |
 | `on:` | social platforms | `on:li,ig,yt` | it suggests 10 and asks you to pick |
 | `lang:` | language for outreach and posts | `lang:hi,en` | the country's main business language |
+| `near:` | search radius for `drs-similar` | `near:50km`, `near:city` | `25km` |
+| `as:` | for `drs-similar`: the company you name is a typical customer, or a competitor (no outreach) | `as:competitors` | `customers` |
 
 **Contact codes:** `email`, `phone`, `wa` (WhatsApp), `li` (LinkedIn or social profile), `form` (contact form).
 
@@ -116,6 +120,11 @@ Add any of these after a command:
 ```
 drs-icp example.com Brazil lang:pt
 ```
+```
+/drs:similar "XYZ Pvt Ltd" Pune near:30km n:20 must:email
+```
+
+**`drs-similar` in short:** name a company (with or without Pvt Ltd, Ltd, LLP, Inc and so on). The skill identifies it, shows you a one-line "similar to" profile (products, customers, industry code, size), then searches the same industrial estate, the same city and the surrounding area for active companies like it. Each lead gets `similar_because` and `distance` columns. If several companies share the name, it asks which one. It needs your own website from an earlier run in the chat, or asks for it.
 
 ### After a run
 
@@ -174,6 +183,7 @@ In ChatGPT and Claude.ai these may appear as downloadable files or as sections i
 - [x] v0.2: active-business check, choose contact details (email, phone, WhatsApp, social, form), browser support (Playwright), partner leads, 10-platform menu with ready-to-post content and reach tactics
 - [x] v0.3: short `drs` commands and options, built-in help
 - [x] v0.4: lifetime lead history, so no lead is delivered twice
+- [x] v0.5: `drs-similar`, companies like one you name, near it
 - [ ] `outreach-followup`: track replies and write the next message
 - [ ] `weekly-report`: summarise results and suggest next week's actions
 - [ ] Country notes: local platforms, tone and laws per country

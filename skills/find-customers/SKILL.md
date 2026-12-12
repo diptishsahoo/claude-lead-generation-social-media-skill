@@ -1,6 +1,6 @@
 ---
 name: find-customers
-description: Given a business website and a target country, work out who the ideal customer is, find real prospects that are still active in business, with the published contact details the user picks (email, phone, WhatsApp, social profile, contact form), score them, draft outreach, suggest 10 social media platforms to choose from, and write ready-to-post content for the chosen ones (such as LinkedIn, X, Facebook, Instagram, YouTube) with tactics to reach more people. Use when the user says "find customers", "find leads in <country>", "who should I sell to in <country>", "social media posts for my business", or shares a website and a country and asks for clients or marketing help. Also use when the user types a drs command: drs-help, drs-find, drs-leads, drs-icp, drs-outreach, drs-posts, drs-platforms, drs-more (or /drs:find and so on).
+description: Given a business website and a target country, work out who the ideal customer is, find real prospects that are still active in business, with the published contact details the user picks (email, phone, WhatsApp, social profile, contact form), score them, draft outreach, suggest 10 social media platforms to choose from, and write ready-to-post content for the chosen ones (such as LinkedIn, X, Facebook, Instagram, YouTube) with tactics to reach more people. Use when the user says "find customers", "find leads in <country>", "who should I sell to in <country>", "social media posts for my business", or shares a website and a country and asks for clients or marketing help. Also use when the user types a drs command: drs-help, drs-find, drs-leads, drs-icp, drs-outreach, drs-posts, drs-platforms, drs-more, drs-similar (or /drs:find and so on). Also use when the user names a company (such as "XYZ Pvt Ltd" or "XYZ LLP") and asks for similar companies, lookalikes or competitors near it.
 ---
 
 # Find Customers
@@ -41,16 +41,17 @@ If the user types **`drs-help`** or **"help"**, or starts the skill without a we
 > | `drs-posts <website> <country>` | Social posts, reach tips and a 4-week calendar |
 > | `drs-platforms <website> <country>` | 10 suggested social platforms to choose from |
 > | `drs-more [number] [city]` | More leads after a run, skipping ones already found |
+> | `drs-similar "<company>" [city]` | Active companies like that one, near it, as prospects for your business |
 > | `drs-history` | How many leads you've received, and where your history files are. `drs-history folder <path>` changes the folder |
 > | `drs-help` | This menu |
 >
 > **Options** (add after any command):
-> `n:30` number of leads · `must:email,wa` contacts every lead needs · `get:phone,li,form` extra contacts to collect · `city:Pune,Ahmedabad` · `ind:manufacturing` · `on:li,ig,yt` platforms · `lang:hi,en` language
+> `n:30` number of leads · `must:email,wa` contacts every lead needs · `get:phone,li,form` extra contacts to collect · `city:Pune,Ahmedabad` · `ind:manufacturing` · `on:li,ig,yt` platforms · `lang:hi,en` language · `near:25km` search radius for drs-similar · `as:competitors` treat the example as a competitor (default `as:customers`)
 >
 > Contact codes: `email`, `phone`, `wa` (WhatsApp), `li` (LinkedIn or social profile), `form`.
 > Platform codes: `li` LinkedIn, `x` X, `fb` Facebook, `ig` Instagram, `yt` YouTube, `tt` TikTok, `th` Threads, `pin` Pinterest, `wa` WhatsApp, `rd` Reddit, `qa` Quora, `tg` Telegram.
 >
-> **Example:** `drs-leads example.com India n:30 must:email,wa city:Pune`
+> **Examples:** `drs-leads example.com India n:30 must:email,wa city:Pune` · `drs-similar "XYZ Pvt Ltd" Pune near:30km`
 >
 > Plain words work too: *"Find customers in India for example.com"*. After a run you can also ask: "rewrite the emails shorter", "3 more posts for Instagram", "explain the score for <company>".
 >
@@ -69,6 +70,7 @@ If the user types **`drs-help`** or **"help"**, or starts the skill without a we
 | `drs-posts` | 1, 2 and 8 |
 | `drs-platforms` | 1–2 briefly, then the 10 platform suggestions only |
 | `drs-more` | 3–6 again, same inputs as the last run, skipping leads already found |
+| `drs-similar` | Follow [references/similar-companies.md](references/similar-companies.md): identify the example company, confirm the "similar" profile, search nearby, then 4–7 (no outreach with `as:competitors`). Needs the user's website from earlier in the chat; ask for it if there is none |
 | `drs-history` | Show `lead_history.py stats`. With `folder <path>`, run `lead_history.py folder "<path>"`. With `export`, give the user both history files |
 
 **Reading options:**
@@ -76,6 +78,7 @@ If the user types **`drs-help`** or **"help"**, or starts the skill without a we
 - `must:` sets the must-have contacts and `get:` the extra ones. If neither is given, use the defaults under Inputs.
 - `on:` sets the platforms and skips the platform question. If it's not given, suggest 10 in Step 2.
 - `n:`, `city:`, `ind:` and `lang:` set leads wanted, location, industry focus and language.
+- `near:` and `as:` are for `drs-similar`: search radius (default `25km`, or `city`) and whether the example company is a typical customer (default) or a competitor. A quoted name, or a name ending in Pvt Ltd, Ltd, LLP, Inc, GmbH and so on, is the example company.
 - Ignore unknown options, and say which ones were ignored.
 
 ## Tools
@@ -168,6 +171,8 @@ Save these files, or print each as a titled section where files can't be saved:
 5. `social-posts.md`: Step 8.
 
 **Then update the lead history:** `python scripts/lead_history.py add leads.csv leads-incomplete.csv --run "<website> <country>"`. In tools without a script runner, give the user updated `drs-lead-history.csv` and `drs-lead-index.md` files to save and attach next time.
+
+For `drs-similar`, add `similar_because` and `distance` columns after `reason`.
 
 End with: leads with every must-have detail against the number wanted, how many candidates were skipped as already delivered, how many have each contact type, how many candidates were dropped as inactive and why, the top 5 leads, the next 3 actions, and what you could not check.
 
