@@ -1,0 +1,16 @@
+{
+  "name": "social-marketing-skills",
+  "metadata": {
+    "description": "Marketing and social media AI skills: find customers, outreach drafts, social media plans."
+  },
+  "owner": {
+    "name": "diptishsahoo"
+  },
+  "plugins": [
+    {
+      "name": "social-marketing-skills",
+      "source": "./",
+      "description": "Marketing and social media skills: find customers in any country from a website, draft outreach and plan social media."
+    }
+  ]
+}
