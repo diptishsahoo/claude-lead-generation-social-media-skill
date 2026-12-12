@@ -1,6 +1,6 @@
-# Social Media Management and Marketing Skills
+# Claude Lead Generation & Social Media Skill
 
-AI skills that help a business find customers and grow on social media. Give the skill your website and a target country, and it returns:
+A free **Claude skill** (also works in **ChatGPT**) for **B2B lead generation**, prospecting and **social media marketing**. Give it your website and a target country, and it finds active customers with verified contact details, drafts outreach, and writes social media posts. It returns:
 
 - a business summary and ideal customer profile for that country, including partners who could refer customers
 - a scored list of real prospects that are **still active in business** (live website, registry status, and at least 1 dated sign of activity in the last 12 months) with **the contact details you choose** (email, phone, WhatsApp, LinkedIn or social profile, contact form) and where each was found (`leads.csv`), plus prospects missing a must-have detail (`leads-incomplete.csv`)
@@ -29,7 +29,7 @@ Reference guides the skill follows:
 ### Claude Code
 
 ```
-/plugin marketplace add diptishsahoo/Social-Media-Management-and-Marketing-Skill
+/plugin marketplace add diptishsahoo/claude-lead-generation-social-media-skill
 /plugin install drs@drs
 ```
 
