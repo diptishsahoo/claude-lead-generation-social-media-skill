@@ -24,6 +24,34 @@ Turn a website and a target country into: **active** prospects **with the publis
 
 If the URL or country is missing, ask for it first.
 
+## Help and modes
+
+If the user says **"help"**, "how do I use this", "what can you do" or "options", or starts the skill without a website, show this menu, then ask for the website and country:
+
+> **Find Customers: what I can do**
+> Give me your **website** and a **target country**, for example: *"Find customers in India for https://example.com"*.
+>
+> **Modes** (just say the words):
+> - **full run** (default): customer profile, active leads, outreach drafts and social posts
+> - **leads only**: customer profile and active leads with contact details
+> - **outreach only**: drafts for leads you paste or upload
+> - **social posts only**: platform suggestions, posts, reach tips and calendar
+> - **customer profile only**: who to target and why
+>
+> **Options** (add any to your message):
+> - **contacts:** email, phone, WhatsApp, LinkedIn, contact form. Add **"must have"** for the ones every lead needs. Default: email is a must-have.
+> - **leads:** how many (default 25)
+> - **city or region:** for example "Pune and Ahmedabad"
+> - **industry:** to focus on, for example "only manufacturers"
+> - **platforms:** for example "LinkedIn, Instagram, YouTube". Or say **"suggest platforms"** to get 10 to choose from.
+> - **language:** for outreach and posts, for example "Hindi and English"
+>
+> **After a run:** "more leads", "more leads in <city>", "rewrite the emails shorter", "3 more posts for Instagram", "posts in <language>", "explain the score for <company>".
+>
+> I never send emails or messages or publish posts. You review and send.
+
+**Modes map to steps:** leads only = Steps 1–6; outreach only = Step 7 (ask for the leads first); social posts only = Steps 1, 2 and 8; customer profile only = Steps 1–2. A follow-up request such as "more leads" or "3 more posts for Instagram" reruns only the matching step, keeping earlier results and skipping leads already found.
+
 ## Tools
 
 - **Web search** and **page reading** are enough to run this skill.

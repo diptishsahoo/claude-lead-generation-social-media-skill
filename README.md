@@ -9,6 +9,8 @@ AI skills that help a business find customers and grow on social media. Give the
 
 It never sends or publishes anything by itself. You review and send.
 
+**Quick start:** [install it](#install), then type `help` or *"Find customers in India for https://example.com"*. See [How to use](#how-to-use) for modes, options and example requests.
+
 ## Skills
 
 | Skill | What it does |
@@ -49,11 +51,107 @@ Then ask: *"Find customers in Germany for https://example.com"*.
 2. Under **Knowledge**, upload `SKILL.md` and the 3 files in `references/` (`activity-check.md`, `contact-finding.md`, `social-posts.md`).
 3. In **Instructions**, paste:
    > Follow SKILL.md from your knowledge files exactly, and the reference files it points to. Start by asking for the website and target country.
-4. Turn on **Web Search** and **Code Interpreter** (for the CSV files). For pages that need clicking, use ChatGPT's agent mode.
+4. Under **Conversation starters**, add:
+   - `help`
+   - `Find customers for my website in my country`
+   - `Leads only: must have email and WhatsApp`
+   - `Social posts only: suggest platforms for my business`
+5. Turn on **Web Search** and **Code Interpreter** (for the CSV files). For pages that need clicking, use ChatGPT's agent mode.
 
 ### Any other AI assistant
 
 Paste `SKILL.md` and the 3 reference files into the chat or the system prompt. They're plain Markdown and don't depend on any one tool.
+
+## How to use
+
+### 1. Start it
+
+Type your request in plain words. The skill starts on its own when you mention finding customers, leads or social media posts along with a website and a country:
+
+```
+Find customers in India for https://example.com
+```
+
+Or call it directly:
+- **Claude Code:** `/social-marketing-skills:find-customers Find customers in India for https://example.com`
+- **Claude.ai:** mention the skill: *"Use the find-customers skill for https://example.com in India"*
+- **ChatGPT:** open your custom GPT and type the request, or tap a conversation starter
+
+If you leave out the website or country, it asks for them.
+
+### 2. Get help inside the chat
+
+Type **`help`** (or "options", "what can you do") at any time. It shows the modes, options and example requests below.
+
+### 3. Modes
+
+Just say the words in your message:
+
+| Say | You get |
+|---|---|
+| *(nothing extra)* or **full run** | Customer profile, active leads, outreach drafts, social posts |
+| **leads only** | Customer profile and active leads with contact details |
+| **outreach only** | Email and LinkedIn drafts for leads you paste or upload |
+| **social posts only** | 10 suggested platforms, posts for the ones you pick, reach tips, 4-week calendar |
+| **customer profile only** | Who to target, their pains, and where to find them |
+
+### 4. Options
+
+Add any of these to your message:
+
+| Option | Example | Default |
+|---|---|---|
+| Contact details | `contacts: email, phone, WhatsApp` | Email, plus phone, WhatsApp and social when found |
+| Must-have contacts | `must have: email and WhatsApp` | Email |
+| Number of leads | `30 leads` | 25 |
+| City or region | `in Pune and Ahmedabad` | Whole country |
+| Industry focus | `only manufacturers` | Worked out from your website |
+| Social platforms | `platforms: LinkedIn, Instagram, YouTube` or `suggest platforms` | It suggests 10 and asks you to pick |
+| Language | `in Hindi and English` | The country's main business language |
+
+### 5. Example requests
+
+```
+Find 30 customers in Germany for https://example.com, contacts: email and phone, must have email
+```
+```
+Leads only: manufacturers in Pune and Ahmedabad for https://example.com, must have email and WhatsApp
+```
+```
+Social posts only for https://example.com in the UAE, platforms: LinkedIn, Instagram, YouTube
+```
+```
+Customer profile only for https://example.com in Brazil, in Portuguese
+```
+
+### 6. After a run
+
+Ask for more without starting again:
+- `more leads` or `10 more leads in Mumbai` (skips leads already found)
+- `rewrite the emails shorter` or `make the emails more formal`
+- `3 more posts for Instagram` or `posts in Hindi`
+- `explain the score for <company>`
+- `suggest platforms again`
+
+### 7. Files you get
+
+| File | What's in it |
+|---|---|
+| `business-and-icp.md` | Business summary, proof check, ideal customer profile, partners |
+| `leads.csv` | Active leads with every must-have contact, sources, activity evidence and score. Opens in Excel or Google Sheets. |
+| `leads-incomplete.csv` | Leads missing a contact detail or with activity unconfirmed, for you to check |
+| `outreach.md` | Email sequence and LinkedIn notes per segment, with a personal line for each lead |
+| `social-posts.md` | Platform picks, ready-to-post posts, reach checklist, calendar, ad test |
+
+In ChatGPT and Claude.ai these may appear as downloadable files or as sections in the chat.
+
+### Claude Code plugin commands
+
+| Command | What it does |
+|---|---|
+| `/plugin marketplace update social-marketing-skills` | Get the latest version of the skill |
+| `/plugin` | See installed plugins, turn this one on or off |
+| `/plugin uninstall social-marketing-skills@social-marketing-skills` | Remove it |
 
 ## Good to know
 
