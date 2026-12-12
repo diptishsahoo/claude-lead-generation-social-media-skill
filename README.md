@@ -23,6 +23,11 @@ Reference guides the skill follows:
 - [`social-posts.md`](skills/find-customers/references/social-posts.md): platform menu, post format and reach rules for each platform
 - [`lead-history.md`](skills/find-customers/references/lead-history.md): how the skill makes sure you never get the same lead twice
 - [`similar-companies.md`](skills/find-customers/references/similar-companies.md): how `drs-similar` finds companies like one you name, near it
+- [`timing-signals.md`](skills/find-customers/references/timing-signals.md): reasons to buy now, and how to find the decision-maker's published name
+- [`social-prospecting.md`](skills/find-customers/references/social-prospecting.md): leads from Instagram, Facebook, X, LinkedIn, Reddit and Quora, within each platform's rules
+- [`pipeline-and-replies.md`](skills/find-customers/references/pipeline-and-replies.md): the sales pipeline, the daily follow-up list and answering replies
+- [`social-autoreply.md`](skills/find-customers/references/social-autoreply.md): automated replies for Instagram, Facebook and WhatsApp; saved replies for X and LinkedIn
+- [`scripts/pipeline.py`](skills/find-customers/scripts/pipeline.py): the pipeline tracker
 - [`scripts/lead_history.py`](skills/find-customers/scripts/lead_history.py): the lookup script the history uses
 
 ## Install
@@ -82,6 +87,11 @@ Type a command followed by your website and target country. In **Claude Code** t
 | `/drs:platforms example.com India` | `drs-platforms example.com India` | 10 suggested social platforms to choose from |
 | `/drs:more 10 Mumbai` | `drs-more 10 Mumbai` | More leads after a run, skipping ones already found |
 | `/drs:similar "XYZ Pvt Ltd" Pune` | `drs-similar "XYZ Pvt Ltd" Pune` | Active companies like the one you name, near it, as prospects for your business |
+| `/drs:social example.com India` | `drs-social …` | Leads from Instagram and Facebook business profiles, plus people on X, LinkedIn, Facebook groups, Reddit and Quora asking for what you sell |
+| `/drs:today` | `drs-today` | Today's follow-ups, replies and meetings, with drafts ready |
+| `/drs:reply <paste>` | `drs-reply <paste>` | Sorts a reply, DM or comment, drafts your answer, updates the pipeline |
+| `/drs:pipeline` | `drs-pipeline` | Leads by stage; `drs-pipeline acme.com replied` moves one |
+| `/drs:autoreply on:ig,fb,wa` | `drs-autoreply …` | Automated replies and setup steps for Instagram, Facebook and WhatsApp; saved replies for X and LinkedIn |
 | `/drs:history` | `drs-history` | How many leads you've received, and where your history files are. Add `folder <path>` to change the folder |
 
 Plain words work too: *"Find customers in India for example.com"*. If you leave out the website or country, it asks.
@@ -162,6 +172,19 @@ A lead counts as a repeat if its website, email, email domain, phone or WhatsApp
 
 In ChatGPT and Claude.ai these may appear as downloadable files or as sections in the chat.
 
+### From leads to sales
+
+Every active lead goes into `drs-pipeline.csv`, in the same folder as your lead history. Each working day:
+
+1. Type **`drs-today`**. You get the replies to answer, meetings to prepare, follow-ups due (day 3 and day 7 after the first message) and new leads to contact, each with a draft.
+2. Send them yourself, then tell the skill what you sent (or `drs-pipeline <company> contacted`). It sets the next follow-up date.
+3. When someone answers, by email, WhatsApp or a social DM or comment, paste it after **`drs-reply`**. It sorts the reply (interested, question, objection, not now, unsubscribe), drafts your answer from your own website, and moves the lead on.
+4. After 3 messages with no reply, a lead rests for 90 days, then comes back with a new reason to talk. Anyone who asks not to be contacted is never contacted again.
+
+Leads with a **timing signal** (hiring for a related role, expansion, funding, a tender, a leadership change) or people **asking now** for what you sell come first, and their first message mentions it. Where the owner or director's name is published, messages are addressed to them.
+
+**Automated replies** (`drs-autoreply`) run in Meta Business Suite, ManyChat or the WhatsApp Business app, which only answer people who message or comment first. The skill writes the messages and setup steps; it never automates cold DMs, and never automates anything on LinkedIn.
+
 ### Claude Code plugin commands
 
 | Command | What it does |
@@ -184,7 +207,9 @@ In ChatGPT and Claude.ai these may appear as downloadable files or as sections i
 - [x] v0.3: short `drs` commands and options, built-in help
 - [x] v0.4: lifetime lead history, so no lead is delivered twice
 - [x] v0.5: `drs-similar`, companies like one you name, near it
-- [ ] `outreach-followup`: track replies and write the next message
+- [x] v0.6: sales pipeline, `drs-today`, `drs-reply`, timing signals, decision-makers, social prospecting, social auto-replies
+- [ ] `drs-offer`, `drs-call`, `drs-proposal`: offer and proof, meeting prep, proposals
+- [ ] `drs-site`: website conversion audit
 - [ ] `weekly-report`: summarise results and suggest next week's actions
 - [ ] Country notes: local platforms, tone and laws per country
 

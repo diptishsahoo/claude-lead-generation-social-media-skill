@@ -54,7 +54,7 @@ def set_folder(new):
     os.makedirs(new, exist_ok=True)
     old, notes = saved_folder(), []
     if old and os.path.normcase(os.path.abspath(old)) != os.path.normcase(new):
-        for f in paths(old):
+        for f in paths(old) + (os.path.join(old, "drs-pipeline.csv"),):  # the pipeline lives here too
             dest = os.path.join(new, os.path.basename(f))
             if not os.path.exists(f):
                 continue
