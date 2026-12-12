@@ -41,6 +41,7 @@ If the user types **`drs-help`** or **"help"**, or starts the skill without a we
 > | `drs-posts <website> <country>` | Social posts, reach tips and a 4-week calendar |
 > | `drs-platforms <website> <country>` | 10 suggested social platforms to choose from |
 > | `drs-more [number] [city]` | More leads after a run, skipping ones already found |
+> | `drs-history` | How many leads you've received, and where your history files are. `drs-history folder <path>` changes the folder |
 > | `drs-help` | This menu |
 >
 > **Options** (add after any command):
@@ -52,6 +53,8 @@ If the user types **`drs-help`** or **"help"**, or starts the skill without a we
 > **Example:** `drs-leads example.com India n:30 must:email,wa city:Pune`
 >
 > Plain words work too: *"Find customers in India for example.com"*. After a run you can also ask: "rewrite the emails shorter", "3 more posts for Instagram", "explain the score for <company>".
+>
+> You never get the same lead twice: every lead is saved in your lead history (`drs-lead-history.csv` for you, `drs-lead-index.md` for me). Keep a backup of both.
 >
 > I never send emails or messages or publish posts. You review and send.
 
@@ -66,6 +69,7 @@ If the user types **`drs-help`** or **"help"**, or starts the skill without a we
 | `drs-posts` | 1, 2 and 8 |
 | `drs-platforms` | 1–2 briefly, then the 10 platform suggestions only |
 | `drs-more` | 3–6 again, same inputs as the last run, skipping leads already found |
+| `drs-history` | Show `lead_history.py stats`. With `folder <path>`, run `lead_history.py folder "<path>"`. With `export`, give the user both history files |
 
 **Reading options:**
 - A bare domain (`example.com`) means `https://example.com`.
@@ -77,6 +81,7 @@ If the user types **`drs-help`** or **"help"**, or starts the skill without a we
 ## Tools
 
 - **Web search** and **page reading** are enough to run this skill.
+- **Scripts:** paths such as `scripts/lead_history.py` are inside this skill's folder. Run them with Python 3.9 or later where a code tool exists (Claude Code, Claude.ai code execution, ChatGPT Code Interpreter).
 - **If a browser tool is available, use it.** Examples: Playwright MCP, Claude in Chrome, ChatGPT agent mode. Use it for pages that need JavaScript or a click to show the contact details: contact pages, directory listings, Facebook and Instagram business profiles.
 - If a page asks for a login, a CAPTCHA or "verify you are human", stop on that page. Ask the user to handle it, or skip it. Never bypass it.
 
@@ -97,6 +102,8 @@ Read the homepage, plus the pricing, about, product or services, and testimonial
 
 ## Step 3: Find candidates
 
+**First, load the lead history** ([references/lead-history.md](references/lead-history.md)). Never deliver a lead the user has received before, from any earlier run. In Claude Code, run `python scripts/lead_history.py stats`. If it prints `NO_FOLDER`, ask the user which folder to keep the history in, as the guide describes; never choose one yourself. In other tools, ask for the attached `drs-lead-index.md`. Don't read the whole history into the chat; check candidates with `scripts/lead_history.py check` and skip every match.
+
 Collect about **3 times** the number of leads wanted, because many won't publish the contact details the user needs. Use these sources, in the country's language too:
 1. Search: `<industry> companies in <city/country>`, `<industry> manufacturers <city> email`, `<industry> <country> directory`.
 2. Trade association and chamber of commerce member lists, export council directories, and trade fair exhibitor lists. These often publish emails.
@@ -105,7 +112,7 @@ Collect about **3 times** the number of leads wanted, because many won't publish
 5. Intent: forum and Reddit posts asking for what the business sells.
 6. Partners from Step 2.
 
-**Open each candidate's listing or website** before keeping it. Don't rely on search-result summaries. Record the company website, city, what it does and the source URL.
+**Skip anyone already in the lead history** before doing any more work on them. **Open each candidate's listing or website** before keeping it. Don't rely on search-result summaries. Record the company website, city, what it does and the source URL.
 
 **B2C:** never list private individuals. Find communities, groups, creators, events and marketplaces where the audience gathers, and use them in Step 8.
 
@@ -128,7 +135,7 @@ Follow [references/contact-finding.md](references/contact-finding.md). For each 
 
 Record **where** each detail was found (`email_source_url`, `phone_source_url`, `whatsapp_source_url`). For email, prefer a named person's published business address, then a sales address, then a general one such as `info@`. Only record a WhatsApp number when the business itself publishes it as WhatsApp, for example a `wa.me` link, a WhatsApp button or "WhatsApp: +…".
 
-**Keep going until you have the number of leads wanted with every must-have detail**, or until you've checked 3 times that many candidates. If you fall short, say how many you found and why. Candidates missing a must-have detail go to a separate file with whatever details they do have, so they aren't lost.
+**Keep going until you have the number of leads wanted with every must-have detail**, or until you've checked 3 times that many candidates. If you fall short, say how many you found and why. Candidates missing a must-have detail go to a separate file with whatever details they do have, so they aren't lost. Run the history check again with the contacts found: a shared email or phone can reveal a duplicate the website didn't.
 
 ## Step 6: Score and clean
 
@@ -160,7 +167,9 @@ Save these files, or print each as a titled section where files can't be saved:
 4. `outreach.md`: Step 7.
 5. `social-posts.md`: Step 8.
 
-End with: leads with every must-have detail against the number wanted, how many have each contact type, how many candidates were dropped as inactive and why, the top 5 leads, the next 3 actions, and what you could not check.
+**Then update the lead history:** `python scripts/lead_history.py add leads.csv leads-incomplete.csv --run "<website> <country>"`. In tools without a script runner, give the user updated `drs-lead-history.csv` and `drs-lead-index.md` files to save and attach next time.
+
+End with: leads with every must-have detail against the number wanted, how many candidates were skipped as already delivered, how many have each contact type, how many candidates were dropped as inactive and why, the top 5 leads, the next 3 actions, and what you could not check.
 
 ## Rules
 
@@ -171,5 +180,6 @@ End with: leads with every must-have detail against the number wanted, how many 
 - **Flag the local law** in the summary. EU/UK (GDPR, PECR): legitimate interest and a clear opt-out. US (CAN-SPAM): a postal address and an unsubscribe link. Canada (CASL): consent is usually needed. India (DPDP Act, and TRAI rules on commercial calls and messages): honour opt-outs, and no WhatsApp or calls to people who haven't agreed. Elsewhere, tell the user to check.
 - **Safe sending:** a separate sending domain, warm-up, and fewer than 30 cold emails a day at first.
 - **WhatsApp and calls:** WhatsApp's business rules require the person's opt-in before you message them. Draft a short call or first-contact message for the user, and send WhatsApp only to people who agreed.
+- **No repeats:** never deliver a lead that's in the lead history, from any earlier run.
 - **Active businesses only:** never suggest a lead without the activity evidence from Step 4.
 - **Never invent** leads, emails, numbers, dates, reviews or results.

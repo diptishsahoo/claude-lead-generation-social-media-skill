@@ -21,6 +21,8 @@ Reference guides the skill follows:
 - [`activity-check.md`](skills/find-customers/references/activity-check.md): how the skill confirms a business is still trading
 - [`contact-finding.md`](skills/find-customers/references/contact-finding.md): where to find published emails, phone and WhatsApp numbers, in order
 - [`social-posts.md`](skills/find-customers/references/social-posts.md): platform menu, post format and reach rules for each platform
+- [`lead-history.md`](skills/find-customers/references/lead-history.md): how the skill makes sure you never get the same lead twice
+- [`scripts/lead_history.py`](skills/find-customers/scripts/lead_history.py): the lookup script the history uses
 
 ## Install
 
@@ -48,7 +50,7 @@ Then type `/drs:help`.
 ### ChatGPT
 
 1. Create a custom GPT (**Explore GPTs → Create → Configure**).
-2. Under **Knowledge**, upload `SKILL.md` and the 3 files in `references/` (`activity-check.md`, `contact-finding.md`, `social-posts.md`).
+2. Under **Knowledge**, upload `SKILL.md`, the 4 files in `references/`, and `scripts/lead_history.py`.
 3. In **Instructions**, paste:
    > Follow SKILL.md from your knowledge files exactly, and the reference files it points to. Start by asking for the website and target country.
 4. Under **Conversation starters**, add:
@@ -60,7 +62,7 @@ Then type `/drs:help`.
 
 ### Any other AI assistant
 
-Paste `SKILL.md` and the 3 reference files into the chat or the system prompt. They're plain Markdown and don't depend on any one tool.
+Paste `SKILL.md` and the reference files into the chat or the system prompt. They're plain Markdown and don't depend on any one tool.
 
 ## How to use
 
@@ -78,6 +80,7 @@ Type a command followed by your website and target country. In **Claude Code** t
 | `/drs:posts example.com India` | `drs-posts example.com India` | Social posts, reach tips and a 4-week calendar |
 | `/drs:platforms example.com India` | `drs-platforms example.com India` | 10 suggested social platforms to choose from |
 | `/drs:more 10 Mumbai` | `drs-more 10 Mumbai` | More leads after a run, skipping ones already found |
+| `/drs:history` | `drs-history` | How many leads you've received, and where your history files are. Add `folder <path>` to change the folder |
 
 Plain words work too: *"Find customers in India for example.com"*. If you leave out the website or country, it asks.
 
@@ -123,6 +126,21 @@ Ask for more without starting again:
 - `explain the score for <company>`
 - `suggest platforms again`
 
+### Your lead history: no repeats, ever
+
+Every lead you receive is saved in two files, so no later run gives you the same company again, whatever website or country you search:
+
+| File | For | What's in it |
+|---|---|---|
+| `drs-lead-history.csv` | You | Every lead you've received: date, run, company, contacts, score. Opens in Excel. |
+| `drs-lead-index.md` | The skill | One short line of match keys per lead (website, email, phone, name and city) |
+
+- **Claude Code:** on your first run the skill asks which folder to keep them in. Pick a OneDrive, Google Drive or Dropbox folder so they're backed up and shared across your computers. After that they update automatically. Type `/drs:history` to see totals, or `/drs:history folder <path>` to move them.
+- **Claude.ai and ChatGPT:** these tools can't keep files between chats. After each run, save the two updated files the skill gives you, and attach them at the start of your next run.
+- **Back up the folder** (OneDrive, Google Drive). The no-repeat guarantee lasts as long as the files do.
+
+A lead counts as a repeat if its website, email, email domain, phone or WhatsApp number, or company name and city match one you've received. The check runs through a small script and prints only the matches, so it costs very few tokens, even with thousands of leads in your history.
+
 ### Files you get
 
 | File | What's in it |
@@ -155,6 +173,7 @@ In ChatGPT and Claude.ai these may appear as downloadable files or as sections i
 - [x] `find-customers` v0.1: ideal customer profile, free lead search, scoring, outreach, social plan
 - [x] v0.2: active-business check, choose contact details (email, phone, WhatsApp, social, form), browser support (Playwright), partner leads, 10-platform menu with ready-to-post content and reach tactics
 - [x] v0.3: short `drs` commands and options, built-in help
+- [x] v0.4: lifetime lead history, so no lead is delivered twice
 - [ ] `outreach-followup`: track replies and write the next message
 - [ ] `weekly-report`: summarise results and suggest next week's actions
 - [ ] Country notes: local platforms, tone and laws per country
