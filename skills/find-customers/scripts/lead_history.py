@@ -167,19 +167,23 @@ def add(h, files, run):
                 seen[k] = label
             new_idx.append(" ".join(sorted(ks)) + " | " + label)
             new_csv.append({c: r.get(c, "") for c in CSV_COLS} | {"date_delivered": today, "run": run, "status": status})
-    first = not os.path.exists(hist)
-    with open(hist, "a", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, CSV_COLS)
+    first, new_index = not os.path.exists(hist), not os.path.exists(idx)
+    try:  # open both before writing either, so a locked file leaves both untouched
+        fc = open(hist, "a", encoding="utf-8", newline="")
+        fi = open(idx, "a", encoding="utf-8")
+    except PermissionError:
+        sys.exit(f"LOCKED: {hist} or {idx} is open in another program (often Excel). "
+                 "Close it, then run add again. Nothing was written.")
+    with fc, fi:
+        w = csv.DictWriter(fc, CSV_COLS)
         if first:
             w.writeheader()
         w.writerows(new_csv)
-    if not os.path.exists(idx):
-        with open(idx, "w", encoding="utf-8") as fh:
-            fh.write("# drs lead index\n\nOne line per delivered lead: match keys, then company and date. "
+        if new_index:
+            fi.write("# drs lead index\n\nOne line per delivered lead: match keys, then company and date. "
                      "Written by lead_history.py; don't edit by hand. "
                      "Keys: d: website or email domain, e: email, p: last 10 digits of phone, n: name@city.\n\n")
-    with open(idx, "a", encoding="utf-8") as fh:
-        fh.writelines(line + "\n" for line in new_idx)
+        fi.writelines(line + "\n" for line in new_idx)
     return len(new_csv), skipped
 
 

@@ -48,6 +48,8 @@ python scripts/lead_history.py stats                     # for drs-history
 python scripts/lead_history.py folder ["<path>"]       # show, choose or change the folder
 ```
 
+If `add` prints `LOCKED`, the history file is open in another program, usually Excel. Ask the user to close it, then run `add` again; nothing was written in the meantime.
+
 `candidates.csv` needs whatever columns are known at that point (at least `company`, `website`, `city`). Check again after Step 5 with the contacts found, because a new email or phone can reveal a duplicate the domain didn't.
 
 **If the script can't run** (no code tool): search `drs-lead-index.md` for each candidate's domain and phone digits, one at a time. Never paste the file into the reply.
