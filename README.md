@@ -9,7 +9,7 @@ AI skills that help a business find customers and grow on social media. Give the
 
 It never sends or publishes anything by itself. You review and send.
 
-**Quick start:** [install it](#install), then type `help` or *"Find customers in India for https://example.com"*. See [How to use](#how-to-use) for modes, options and example requests.
+**Quick start:** [install it](#install), then type `/drs:help` in Claude Code, or `drs-help` in Claude.ai or ChatGPT. See [Commands](#commands) for everything you can type.
 
 ## Skills
 
@@ -28,7 +28,7 @@ Reference guides the skill follows:
 
 ```
 /plugin marketplace add diptishsahoo/Social-Media-Management-and-Marketing-Skill
-/plugin install social-marketing-skills@social-marketing-skills
+/plugin install drs@drs
 ```
 
 The plugin also adds the **Playwright browser tool** ([Playwright MCP](https://github.com/microsoft/playwright-mcp)), so the skill can open contact pages and directory listings that need JavaScript or a click. It needs [Node.js](https://nodejs.org) installed. To let it work in your own Chrome tabs instead of a separate browser, install the "Playwright Extension" for Chrome and add the server with the `--extension` flag:
@@ -37,7 +37,7 @@ The plugin also adds the **Playwright browser tool** ([Playwright MCP](https://g
 claude mcp add playwright-chrome -- npx @playwright/mcp@latest --extension
 ```
 
-Then ask: *"Find customers in Germany for https://example.com"*.
+Then type `/drs:help`.
 
 ### Claude.ai (web and desktop)
 
@@ -52,10 +52,10 @@ Then ask: *"Find customers in Germany for https://example.com"*.
 3. In **Instructions**, paste:
    > Follow SKILL.md from your knowledge files exactly, and the reference files it points to. Start by asking for the website and target country.
 4. Under **Conversation starters**, add:
-   - `help`
-   - `Find customers for my website in my country`
-   - `Leads only: must have email and WhatsApp`
-   - `Social posts only: suggest platforms for my business`
+   - `drs-help`
+   - `drs-find`
+   - `drs-leads`
+   - `drs-posts`
 5. Turn on **Web Search** and **Code Interpreter** (for the CSV files). For pages that need clicking, use ChatGPT's agent mode.
 
 ### Any other AI assistant
@@ -64,76 +64,66 @@ Paste `SKILL.md` and the 3 reference files into the chat or the system prompt. T
 
 ## How to use
 
-### 1. Start it
+### Commands
 
-Type your request in plain words. The skill starts on its own when you mention finding customers, leads or social media posts along with a website and a country:
+Type a command followed by your website and target country. In **Claude Code** they're slash commands (`/drs:leads`). In **Claude.ai and ChatGPT**, type the same word with a dash (`drs-leads`).
 
-```
-Find customers in India for https://example.com
-```
-
-Or call it directly:
-- **Claude Code:** `/social-marketing-skills:find-customers Find customers in India for https://example.com`
-- **Claude.ai:** mention the skill: *"Use the find-customers skill for https://example.com in India"*
-- **ChatGPT:** open your custom GPT and type the request, or tap a conversation starter
-
-If you leave out the website or country, it asks for them.
-
-### 2. Get help inside the chat
-
-Type **`help`** (or "options", "what can you do") at any time. It shows the modes, options and example requests below.
-
-### 3. Modes
-
-Just say the words in your message:
-
-| Say | You get |
-|---|---|
-| *(nothing extra)* or **full run** | Customer profile, active leads, outreach drafts, social posts |
-| **leads only** | Customer profile and active leads with contact details |
-| **outreach only** | Email and LinkedIn drafts for leads you paste or upload |
-| **social posts only** | 10 suggested platforms, posts for the ones you pick, reach tips, 4-week calendar |
-| **customer profile only** | Who to target, their pains, and where to find them |
-
-### 4. Options
-
-Add any of these to your message:
-
-| Option | Example | Default |
+| Claude Code | Claude.ai / ChatGPT | What you get |
 |---|---|---|
-| Contact details | `contacts: email, phone, WhatsApp` | Email, plus phone, WhatsApp and social when found |
-| Must-have contacts | `must have: email and WhatsApp` | Email |
-| Number of leads | `30 leads` | 25 |
-| City or region | `in Pune and Ahmedabad` | Whole country |
-| Industry focus | `only manufacturers` | Worked out from your website |
-| Social platforms | `platforms: LinkedIn, Instagram, YouTube` or `suggest platforms` | It suggests 10 and asks you to pick |
-| Language | `in Hindi and English` | The country's main business language |
+| `/drs:help` | `drs-help` | The menu of commands and options |
+| `/drs:find example.com India` | `drs-find example.com India` | Full run: customer profile, active leads, outreach, social posts |
+| `/drs:leads example.com India` | `drs-leads example.com India` | Active leads with the contact details you choose |
+| `/drs:icp example.com India` | `drs-icp example.com India` | Ideal customer profile only |
+| `/drs:outreach` | `drs-outreach` | Email and LinkedIn drafts for leads you paste or upload |
+| `/drs:posts example.com India` | `drs-posts example.com India` | Social posts, reach tips and a 4-week calendar |
+| `/drs:platforms example.com India` | `drs-platforms example.com India` | 10 suggested social platforms to choose from |
+| `/drs:more 10 Mumbai` | `drs-more 10 Mumbai` | More leads after a run, skipping ones already found |
 
-### 5. Example requests
+Plain words work too: *"Find customers in India for example.com"*. If you leave out the website or country, it asks.
+
+### Options
+
+Add any of these after a command:
+
+| Option | Meaning | Example | Default |
+|---|---|---|---|
+| `n:` | number of leads | `n:30` | 25 |
+| `must:` | contacts every lead must have | `must:email,wa` | `email` |
+| `get:` | extra contacts to collect if found | `get:phone,li,form` | `phone,wa,li` |
+| `city:` | cities or regions | `city:Pune,Ahmedabad` | whole country |
+| `ind:` | industry focus | `ind:manufacturing` | worked out from your website |
+| `on:` | social platforms | `on:li,ig,yt` | it suggests 10 and asks you to pick |
+| `lang:` | language for outreach and posts | `lang:hi,en` | the country's main business language |
+
+**Contact codes:** `email`, `phone`, `wa` (WhatsApp), `li` (LinkedIn or social profile), `form` (contact form).
+
+**Platform codes:** `li` LinkedIn, `x` X, `fb` Facebook, `ig` Instagram, `yt` YouTube, `tt` TikTok, `th` Threads, `pin` Pinterest, `wa` WhatsApp, `rd` Reddit, `qa` Quora, `tg` Telegram.
+
+### Examples
 
 ```
-Find 30 customers in Germany for https://example.com, contacts: email and phone, must have email
+/drs:find example.com Germany n:30 must:email get:phone
 ```
 ```
-Leads only: manufacturers in Pune and Ahmedabad for https://example.com, must have email and WhatsApp
+/drs:leads example.com India n:30 must:email,wa city:Pune,Ahmedabad ind:manufacturing
 ```
 ```
-Social posts only for https://example.com in the UAE, platforms: LinkedIn, Instagram, YouTube
+/drs:posts example.com UAE on:li,ig,yt
 ```
 ```
-Customer profile only for https://example.com in Brazil, in Portuguese
+drs-icp example.com Brazil lang:pt
 ```
 
-### 6. After a run
+### After a run
 
 Ask for more without starting again:
-- `more leads` or `10 more leads in Mumbai` (skips leads already found)
+- `/drs:more` or `/drs:more 10 Mumbai` (skips leads already found)
 - `rewrite the emails shorter` or `make the emails more formal`
 - `3 more posts for Instagram` or `posts in Hindi`
 - `explain the score for <company>`
 - `suggest platforms again`
 
-### 7. Files you get
+### Files you get
 
 | File | What's in it |
 |---|---|
@@ -149,9 +139,9 @@ In ChatGPT and Claude.ai these may appear as downloadable files or as sections i
 
 | Command | What it does |
 |---|---|
-| `/plugin marketplace update social-marketing-skills` | Get the latest version of the skill |
+| `/plugin marketplace update drs` | Get the latest version of the skill |
 | `/plugin` | See installed plugins, turn this one on or off |
-| `/plugin uninstall social-marketing-skills@social-marketing-skills` | Remove it |
+| `/plugin uninstall drs@drs` | Remove it |
 
 ## Good to know
 
@@ -164,6 +154,7 @@ In ChatGPT and Claude.ai these may appear as downloadable files or as sections i
 
 - [x] `find-customers` v0.1: ideal customer profile, free lead search, scoring, outreach, social plan
 - [x] v0.2: active-business check, choose contact details (email, phone, WhatsApp, social, form), browser support (Playwright), partner leads, 10-platform menu with ready-to-post content and reach tactics
+- [x] v0.3: short `drs` commands and options, built-in help
 - [ ] `outreach-followup`: track replies and write the next message
 - [ ] `weekly-report`: summarise results and suggest next week's actions
 - [ ] Country notes: local platforms, tone and laws per country

@@ -1,6 +1,6 @@
 ---
 name: find-customers
-description: Given a business website and a target country, work out who the ideal customer is, find real prospects that are still active in business, with the published contact details the user picks (email, phone, WhatsApp, social profile, contact form), score them, draft outreach, suggest 10 social media platforms to choose from, and write ready-to-post content for the chosen ones (such as LinkedIn, X, Facebook, Instagram, YouTube) with tactics to reach more people. Use when the user says "find customers", "find leads in <country>", "who should I sell to in <country>", "social media posts for my business", or shares a website and a country and asks for clients or marketing help.
+description: Given a business website and a target country, work out who the ideal customer is, find real prospects that are still active in business, with the published contact details the user picks (email, phone, WhatsApp, social profile, contact form), score them, draft outreach, suggest 10 social media platforms to choose from, and write ready-to-post content for the chosen ones (such as LinkedIn, X, Facebook, Instagram, YouTube) with tactics to reach more people. Use when the user says "find customers", "find leads in <country>", "who should I sell to in <country>", "social media posts for my business", or shares a website and a country and asks for clients or marketing help. Also use when the user types a drs command: drs-help, drs-find, drs-leads, drs-icp, drs-outreach, drs-posts, drs-platforms, drs-more (or /drs:find and so on).
 ---
 
 # Find Customers
@@ -24,33 +24,55 @@ Turn a website and a target country into: **active** prospects **with the publis
 
 If the URL or country is missing, ask for it first.
 
-## Help and modes
+## Help and commands
 
-If the user says **"help"**, "how do I use this", "what can you do" or "options", or starts the skill without a website, show this menu, then ask for the website and country:
+Users can type a short command. In Claude Code they're slash commands (`/drs:leads`). Everywhere else, users type the same word with a dash (`drs-leads`), with or without a leading `/`. Treat both forms the same.
 
-> **Find Customers: what I can do**
-> Give me your **website** and a **target country**, for example: *"Find customers in India for https://example.com"*.
+If the user types **`drs-help`** or **"help"**, or starts the skill without a website, show this menu, then ask for the website and country:
+
+> **drs: find customers and grow on social media**
 >
-> **Modes** (just say the words):
-> - **full run** (default): customer profile, active leads, outreach drafts and social posts
-> - **leads only**: customer profile and active leads with contact details
-> - **outreach only**: drafts for leads you paste or upload
-> - **social posts only**: platform suggestions, posts, reach tips and calendar
-> - **customer profile only**: who to target and why
+> | Command | What you get |
+> |---|---|
+> | `drs-find <website> <country>` | Full run: customer profile, active leads, outreach, social posts |
+> | `drs-leads <website> <country>` | Active leads with the contact details you choose |
+> | `drs-icp <website> <country>` | Ideal customer profile only |
+> | `drs-outreach` | Email and LinkedIn drafts for leads you paste or upload |
+> | `drs-posts <website> <country>` | Social posts, reach tips and a 4-week calendar |
+> | `drs-platforms <website> <country>` | 10 suggested social platforms to choose from |
+> | `drs-more [number] [city]` | More leads after a run, skipping ones already found |
+> | `drs-help` | This menu |
 >
-> **Options** (add any to your message):
-> - **contacts:** email, phone, WhatsApp, LinkedIn, contact form. Add **"must have"** for the ones every lead needs. Default: email is a must-have.
-> - **leads:** how many (default 25)
-> - **city or region:** for example "Pune and Ahmedabad"
-> - **industry:** to focus on, for example "only manufacturers"
-> - **platforms:** for example "LinkedIn, Instagram, YouTube". Or say **"suggest platforms"** to get 10 to choose from.
-> - **language:** for outreach and posts, for example "Hindi and English"
+> **Options** (add after any command):
+> `n:30` number of leads · `must:email,wa` contacts every lead needs · `get:phone,li,form` extra contacts to collect · `city:Pune,Ahmedabad` · `ind:manufacturing` · `on:li,ig,yt` platforms · `lang:hi,en` language
 >
-> **After a run:** "more leads", "more leads in <city>", "rewrite the emails shorter", "3 more posts for Instagram", "posts in <language>", "explain the score for <company>".
+> Contact codes: `email`, `phone`, `wa` (WhatsApp), `li` (LinkedIn or social profile), `form`.
+> Platform codes: `li` LinkedIn, `x` X, `fb` Facebook, `ig` Instagram, `yt` YouTube, `tt` TikTok, `th` Threads, `pin` Pinterest, `wa` WhatsApp, `rd` Reddit, `qa` Quora, `tg` Telegram.
+>
+> **Example:** `drs-leads example.com India n:30 must:email,wa city:Pune`
+>
+> Plain words work too: *"Find customers in India for example.com"*. After a run you can also ask: "rewrite the emails shorter", "3 more posts for Instagram", "explain the score for <company>".
 >
 > I never send emails or messages or publish posts. You review and send.
 
-**Modes map to steps:** leads only = Steps 1–6; outreach only = Step 7 (ask for the leads first); social posts only = Steps 1, 2 and 8; customer profile only = Steps 1–2. A follow-up request such as "more leads" or "3 more posts for Instagram" reruns only the matching step, keeping earlier results and skipping leads already found.
+**Commands map to steps:**
+
+| Command | Steps |
+|---|---|
+| `drs-find` (or plain request) | 1–8 |
+| `drs-leads` | 1–6 |
+| `drs-icp` | 1–2 |
+| `drs-outreach` | 7 (ask for the leads and website first) |
+| `drs-posts` | 1, 2 and 8 |
+| `drs-platforms` | 1–2 briefly, then the 10 platform suggestions only |
+| `drs-more` | 3–6 again, same inputs as the last run, skipping leads already found |
+
+**Reading options:**
+- A bare domain (`example.com`) means `https://example.com`.
+- `must:` sets the must-have contacts and `get:` the extra ones. If neither is given, use the defaults under Inputs.
+- `on:` sets the platforms and skips the platform question. If it's not given, suggest 10 in Step 2.
+- `n:`, `city:`, `ind:` and `lang:` set leads wanted, location, industry focus and language.
+- Ignore unknown options, and say which ones were ignored.
 
 ## Tools
 

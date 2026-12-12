@@ -1,5 +1,5 @@
 {
-  "name": "social-marketing-skills",
+  "name": "drs",
   "metadata": {
     "description": "Marketing and social media AI skills: find customers, outreach drafts, social media plans."
   },
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "social-marketing-skills",
+      "name": "drs",
       "source": "./",
       "description": "Marketing and social media skills: find customers with the contact details you choose in any country, draft outreach, and write posts for the social platforms you choose."
     }
