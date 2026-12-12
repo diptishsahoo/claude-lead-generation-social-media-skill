@@ -1,94 +1,117 @@
 ---
 name: find-customers
-description: Given a business website and a target country, work out who the ideal customer is, find real prospects in that country from free public sources, score them, and draft outreach plus a 30-day social media plan. Use when the user says "find customers", "find leads in <country>", "who should I sell to in <country>", or shares a website and a country and asks for clients or marketing help.
+description: Given a business website and a target country, work out who the ideal customer is, find real prospects with the published contact details the user picks (email, phone, WhatsApp, social profile, contact form), score them, draft outreach, suggest 10 social media platforms to choose from, and write ready-to-post content for the chosen ones (such as LinkedIn, X, Facebook, Instagram, YouTube) with tactics to reach more people. Use when the user says "find customers", "find leads in <country>", "who should I sell to in <country>", "social media posts for my business", or shares a website and a country and asks for clients or marketing help.
 ---
 
 # Find Customers
 
-Turn a website and a target country into a ranked list of real prospects, ready-to-send outreach drafts, and a social media plan. Use free public sources first. Never send anything yourself: the user reviews and sends.
+Turn a website and a target country into: prospects **with the published contact details the user needs**, outreach drafts, and ready-to-post social media content for the platforms the user picks. Use free public sources first. Never send or publish anything yourself: the user reviews and sends.
 
 ## Inputs
 
 - **Website URL**: required.
 - **Target country**: required. A region or city is optional.
-- **Optional**: number of leads wanted (default 25), language for the outreach (default: the main business language of the country), B2B or B2C (default: work it out from the website).
+- **Contact details wanted**: ask the user to choose which to collect, and which ones a lead **must** have to count:
+  - Email
+  - Phone number
+  - WhatsApp number
+  - LinkedIn or other social profile of the company or decision-maker
+  - Contact form URL
 
-If the URL or the country is missing, ask for it before starting.
+  If the user doesn't choose: email is a must-have, and phone, WhatsApp and social profile are collected when found.
+- **Optional**: leads wanted (default 25, **counting only leads with every must-have contact detail**), outreach language (default: the country's main business language), B2B or B2C (default: work it out from the website).
+- **Social platforms**: the user may name the platforms they want. If they don't, suggest them in Step 2.
+
+If the URL or country is missing, ask for it first.
+
+## Tools
+
+- **Web search** and **page reading** are enough to run this skill.
+- **If a browser tool is available, use it.** Examples: Playwright MCP, Claude in Chrome, ChatGPT agent mode. Use it for pages that need JavaScript or a click to show the contact details: contact pages, directory listings, Facebook and Instagram business profiles.
+- If a page asks for a login, a CAPTCHA or "verify you are human", stop on that page. Ask the user to handle it, or skip it. Never bypass it.
 
 ## Step 1: Understand the business
 
-Read the homepage, plus the pricing, about, product or services, and testimonials pages if they exist. Write a short **Business summary**:
-- What they sell, in one sentence.
-- Price point (or "not published").
-- B2B, B2C, or both.
-- Proof: testimonials, client logos, case studies.
-- Who they seem to sell to today.
+Read the homepage, plus the pricing, about, product or services, and testimonials pages. Write a **Business summary**: what they sell (one sentence), price point, B2B/B2C, who they sell to today, and their top 3 differentiators against named competitors.
+
+**Proof check:** list the testimonials, client logos, case studies and reviews the business has. If there are none, say so at the top of the summary. Advise collecting 3 short customer stories, because outreach without proof converts poorly.
 
 ## Step 2: Ideal customer profile
 
-Write an **Ideal customer profile (ICP)** for the target country:
-- B2B: industries, company size, buyer job titles, top 3 pains the product solves, buying signals (for example: hiring for a related role, a new location, poor reviews about the problem).
-- B2C: demographics, interests, where they spend time online in that country, top 3 pains.
-- Note anything local that matters: language, currency, holidays, popular platforms (for example, WhatsApp in India and Brazil, LINE in Japan, XING alongside LinkedIn in Germany).
+- **B2B:** industries, company size, buyer job titles, top 3 pains, buying signals (hiring for a related role, new location, funding, bad reviews about the problem), and the main cities or industrial clusters in the country.
+- **B2C:** demographics, interests, where they spend time online in that country, top 3 pains.
+- **Partners and channels:** list who could resell or refer the product to many customers at once. Examples: accountants for business software, agencies, distributors, consultants, associations. Treat partners as a separate lead segment.
+- **Local notes:** language, currency, holidays and seasons, popular platforms, and the competitors buyers use today.
 
-## Step 3: Find prospects (free sources first)
+**Choose social platforms.** Unless the user already named theirs, suggest **10 platforms** ranked for this country and audience. Pick from the list in [references/social-posts.md](references/social-posts.md), including local ones such as LINE, XING, VK or ShareChat where they matter, and leave out any platform banned or unused in that country. Show each with one line on why it fits, then ask the user to pick. If the user doesn't answer, or can't be asked, use the top 5.
 
-**B2B:** use web search and read pages. Work through these in order until you have about twice the number of leads wanted:
-1. Search: `<industry> companies in <city/country>`, `<industry> <country> directory`, and the same in the country's language.
-2. Directories: chamber of commerce member lists, industry associations, trade fair exhibitor lists, review sites (Clutch, G2, Capterra), local business listings, Google Maps results.
-3. Government company registries for that country, where they are public.
-4. Buying signals: job posts for roles related to the product (`"hiring" <role> <country>`) and recent news (funding, expansion).
-5. Intent: forum and Reddit posts where people in that country ask for what the business sells (`site:reddit.com <problem> <country>`).
+## Step 3: Find candidates
 
-For each company, read its website for **published** business contact details only: the contact page, a general email, phone number, team page names, and company social profiles.
+Collect about **3 times** the number of leads wanted, because many won't publish the contact details the user needs. Use these sources, in the country's language too:
+1. Search: `<industry> companies in <city/country>`, `<industry> manufacturers <city> email`, `<industry> <country> directory`.
+2. Trade association and chamber of commerce member lists, export council directories, and trade fair exhibitor lists. These often publish emails.
+3. B2B directories and review sites (Kompass, Europages, Yellow Pages-style sites, Clutch, G2, and local ones such as IndiaMART or TradeIndia).
+4. Buying signals: job posts for related roles and recent news.
+5. Intent: forum and Reddit posts asking for what the business sells.
+6. Partners from Step 2.
 
-**B2C:** do not build lists of private individuals. Instead, find where the audience gathers: communities, groups, forums, hashtags, local influencers and creators, events, and marketplaces. Turn these into a channel list for Step 6.
+**Open each candidate's listing or website** before keeping it. Don't rely on search-result summaries. Record the company website, city, what it does and the source URL.
 
-**Optional paid sources:** if a lead database tool is connected, such as a B2B contact database, only use it after the user agrees to spend credits. Use it to add decision-maker names and verified emails for the top-scored leads only.
+**B2C:** never list private individuals. Find communities, groups, creators, events and marketplaces where the audience gathers, and use them in Step 7.
 
-## Step 4: Score and clean
+## Step 4: Find the contact details the user chose
 
-Score each lead from 1 to 10 against the ICP:
-- Fit (industry, size, location): up to 4 points.
-- Visible need or buying signal: up to 3 points.
-- Ability to pay (size, signs of revenue, current spend on similar tools): up to 2 points.
-- Reachable (published contact): up to 1 point.
+Follow [references/contact-finding.md](references/contact-finding.md). For each candidate, look for every **chosen** contact type in this order of sources:
+1. Company website: contact page, footer, about, privacy policy, terms or imprint, careers, PDF brochures, `mailto:`, `tel:` and `wa.me` links, and WhatsApp chat buttons.
+2. Search: `"@<domain>"`, `"<company name>" email`, `"<company name>" WhatsApp`, `site:<domain> contact`.
+3. The company's own Facebook page, Instagram business profile, YouTube "About" and X bio.
+4. Directories, member lists and exhibitor lists from Step 3.
+5. Business registries that publish contact details.
+6. Only if the user agrees to spend credits: a connected paid finder or lead database.
 
-Remove duplicates, closed businesses and competitors. Keep the top leads, up to the number asked for.
+Record **where** each detail was found (`email_source_url`, `phone_source_url`, `whatsapp_source_url`). For email, prefer a named person's published business address, then a sales address, then a general one such as `info@`. Only record a WhatsApp number when the business itself publishes it as WhatsApp, for example a `wa.me` link, a WhatsApp button or "WhatsApp: +…".
 
-## Step 5: Outreach drafts
+**Keep going until you have the number of leads wanted with every must-have detail**, or until you've checked 3 times that many candidates. If you fall short, say how many you found and why. Candidates missing a must-have detail go to a separate file with whatever details they do have, so they aren't lost.
 
-For each lead scoring 7 or more, write:
-- **Email 1**: under 120 words, with one specific observation about their business, one relevant outcome, and one soft question as the call to action.
-- **Follow-ups 2 and 3**: under 80 words each, with a new angle each time (proof, then a short useful tip). Space them 3 and 7 days apart.
-- **LinkedIn connection note**: under 300 characters, for the user to send by hand.
+## Step 5: Score and clean
 
-Write in the outreach language. Match the local business tone (for example, more formal in Germany and Japan, warmer in the US and Brazil). No fake familiarity, no invented facts about the lead, no spam words.
+Score each lead from 1 to 10: fit (industry, size, location) up to 4; visible need or buying signal up to 3; ability to pay up to 2; all chosen contact details found up to 1. Remove duplicates, closed businesses and competitors. Keep the best, up to the number wanted.
 
-## Step 6: 30-day social media plan
+## Step 6: Outreach drafts
 
-Pick the 2 or 3 platforms that matter most for this audience in this country, and say why. Give:
-- 3 to 4 content pillars tied to the ICP's pains.
-- A posting rhythm the user can keep (for example, 3 posts a week).
-- 12 post ideas, each with a hook line, format (carousel, short video, text post) and pillar.
-- Local hashtags and keywords in the country's language.
-- One low-cost paid test idea (budget, audience, offer), for when organic reach is not enough.
+Group leads into 3–6 segments (by industry or city). For each segment write one sequence, and a **personal first line for each lead** based on something specific from their site or listing:
+- **Email 1:** under 120 words: personal first line, one pain, one outcome, proof if you have any, one soft question.
+- **Follow-ups 2 and 3:** under 80 words each, sent on days 3 and 7, each with a new angle (a useful tip, then proof or a polite close).
+- **LinkedIn note:** under 300 characters, for the user to send by hand.
+- **Partners:** a separate partnership pitch, not a sales pitch.
+
+Write in the outreach language, in the local business tone. Never invent facts about the lead or the business.
+
+## Step 7: Social media posts and reach
+
+Follow [references/social-posts.md](references/social-posts.md). For **each platform the user chose** in Step 2, write **3 ready-to-post posts**, built from the customer profile's pains. Each post needs: the full text, a visual or video brief, hashtags, and the best day and time in the target country's timezone. Then add:
+- a **reach checklist** for each platform (what each one rewards right now)
+- a **4-week calendar** that turns each idea into posts on every chosen platform
+- **one low-cost paid test** (platform, budget in local currency, audience, offer, what to measure)
 
 ## Output
 
-Create these files (or, where files can't be saved, output each as a clearly titled section):
-1. `business-and-icp.md`: the Step 1 and Step 2 results.
-2. `leads.csv`: columns `company, website, country, city, industry, contact_name, contact_role, published_email, phone, source_url, score, reason`.
-3. `outreach.md`: drafts grouped by lead.
-4. `social-plan.md`: the Step 6 plan.
+Save these files, or print each as a titled section where files can't be saved:
+1. `business-and-icp.md`: Steps 1–2.
+2. `leads.csv`: leads with every must-have detail. Columns: `company, website, country, city, industry, contact_name, contact_role, email, email_source_url, phone, phone_source_url, whatsapp, whatsapp_source_url, linkedin_or_social_url, contact_form_url, source_url, score, reason`. Leave a column empty if that detail wasn't chosen or found.
+3. `leads-incomplete.csv`: same columns, for candidates missing a must-have detail.
+4. `outreach.md`: Step 6.
+5. `social-posts.md`: Step 7.
 
-End with a summary: how many leads were found, the top 5 leads, the next 3 actions for the user, and what you could not check.
+End with: leads with every must-have detail against the number wanted, how many have each contact type, the top 5 leads, the next 3 actions, and what you could not check.
 
 ## Rules
 
-- **Published business contacts only.** Never guess, generate or pattern-match personal emails. Every lead row needs a `source_url`.
-- **Do not scrape LinkedIn or automate actions on it**; that breaks its terms and gets accounts banned. Draft messages for the user to send by hand.
-- **Never send emails or messages yourself.** The user reviews and sends.
-- **Flag the local law** in the summary. EU/UK (GDPR, PECR): B2B cold email needs a legitimate interest and a clear opt-out. US (CAN-SPAM): a real postal address and an unsubscribe link. Canada (CASL): stricter, consent is usually needed. India (DPDP Act): respect consent and opt-out. For other countries, tell the user to check the local rules.
-- **Recommend a safe sending setup**: a separate sending domain, warm-up, and fewer than 30 cold emails a day at first.
-- **Never invent** leads, numbers, reviews or facts. If a source didn't say it, don't write it.
+- **Published business contact details only**, each with its source URL. Never guess an email from a pattern (such as `firstname@company.com`), and never treat a phone number as WhatsApp unless the business says it is. Never buy or scrape bulk lists, and never collect private individuals' personal numbers or emails.
+- **Don't scrape LinkedIn or automate actions on it**, even with a browser tool. It breaks LinkedIn's terms and gets accounts banned. Read only what a normal search shows, and draft messages for the user to send by hand.
+- **Never bypass logins, CAPTCHAs or paywalls.**
+- **Never send emails, messages or posts yourself.**
+- **Flag the local law** in the summary. EU/UK (GDPR, PECR): legitimate interest and a clear opt-out. US (CAN-SPAM): a postal address and an unsubscribe link. Canada (CASL): consent is usually needed. India (DPDP Act, and TRAI rules on commercial calls and messages): honour opt-outs, and no WhatsApp or calls to people who haven't agreed. Elsewhere, tell the user to check.
+- **Safe sending:** a separate sending domain, warm-up, and fewer than 30 cold emails a day at first.
+- **WhatsApp and calls:** WhatsApp's business rules require the person's opt-in before you message them. Draft a short call or first-contact message for the user, and send WhatsApp only to people who agreed.
+- **Never invent** leads, emails, numbers, reviews or results.
