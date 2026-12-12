@@ -3,7 +3,7 @@
 AI skills that help a business find customers and grow on social media. Give the skill your website and a target country, and it returns:
 
 - a business summary and ideal customer profile for that country, including partners who could refer customers
-- a scored list of real prospects that are **still active in business** (registry status, live website, and at least 2 dated signs of activity in the last 12 months) with **the contact details you choose** (email, phone, WhatsApp, LinkedIn or social profile, contact form) and where each was found (`leads.csv`), plus prospects missing a must-have detail (`leads-incomplete.csv`)
+- a scored list of real prospects that are **still active in business** (live website, registry status, and at least 1 dated sign of activity in the last 12 months) with **the contact details you choose** (email, phone, WhatsApp, LinkedIn or social profile, contact form) and where each was found (`leads.csv`), plus prospects missing a must-have detail (`leads-incomplete.csv`)
 - outreach drafts (email sequence and LinkedIn notes) in the local language
 - 10 suggested social media platforms ranked for your country and audience; you pick, and it writes **3 ready-to-post posts for each platform you chose** with reach tactics, a 4-week calendar and a low-cost ad test
 
@@ -145,7 +145,7 @@ In ChatGPT and Claude.ai these may appear as downloadable files or as sections i
 
 ## Good to know
 
-- **Active businesses only:** every lead shows its last activity date and the evidence (job posts, social posts, news, filings) with links. Closed, struck-off or dormant businesses are dropped; anything unclear goes to the incomplete list for you to check.
+- **Active businesses only:** every lead has a live website, your must-have contacts, and at least 1 dated sign of activity from the last 12 months (website updates, registry status, job posts, social posts, news, filings), shown with links. Closed, struck-off or dormant businesses are dropped; anything unclear goes to the incomplete list for you to check.
 - **You choose the contact details:** email, phone, WhatsApp, LinkedIn or social profile, contact form, and which ones a lead must have (email by default). The skill keeps searching until it has the number of leads you asked for with every must-have detail, checking up to 3 times as many companies. It tells you if it falls short.
 - **Published business contact details only.** It never guesses emails, never assumes a phone number is on WhatsApp, never buys or scrapes bulk lists, never scrapes LinkedIn, and never bypasses logins or CAPTCHAs, even with a browser tool.
 - **Check the law where you send.** GDPR (EU/UK), CAN-SPAM (US), CASL (Canada), DPDP and TRAI rules (India) and others apply to cold outreach.

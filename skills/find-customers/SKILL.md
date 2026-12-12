@@ -113,8 +113,8 @@ Collect about **3 times** the number of leads wanted, because many won't publish
 
 Follow [references/activity-check.md](references/activity-check.md). Only suggest businesses that are trading today:
 - **Hard checks:** drop the candidate if the business registry shows it struck off, dissolved, dormant or in liquidation, or its tax registration cancelled; if its website is down, parked or for sale; or if maps show it "permanently closed". If a registry needs a CAPTCHA or login, write "registry not checked" and leave it for the user.
-- **Recent activity:** it needs **at least 2 dated signs from the last 12 months**, each with a link: its own social media posts, job openings, news or new products, trade fair exhibitor listings, recent reviews or replies, registry filings, tenders. A website footer's copyright year doesn't count.
-- Record `last_activity_date` and `activity_evidence`. With only 1 sign, the candidate goes to `leads-incomplete.csv` as "activity unconfirmed". With none in 24 months, drop it.
+- **Active means:** hard checks passed, a live website, every must-have contact published, and **at least 1 dated sign from the last 12 months**, with a link. Signs include: website updated (sitemap `lastmod`, page `dateModified`, dated news or product pages), a registry record showing "active", its own social media posts, job openings, news or new products, trade fair exhibitor listings, recent reviews, registry filings, tenders. A website footer's copyright year doesn't count.
+- Record `last_activity_date` and `activity_evidence`. With no dated sign found, the candidate goes to `leads-incomplete.csv` as "activity unconfirmed"; don't drop it.
 
 ## Step 5: Find the contact details the user chose
 
@@ -132,7 +132,7 @@ Record **where** each detail was found (`email_source_url`, `phone_source_url`, 
 
 ## Step 6: Score and clean
 
-Score each lead from 1 to 10: fit (industry, size, location) up to 4; visible need or buying signal up to 3 (activity in the last 3 months counts); ability to pay up to 2; all chosen contact details found up to 1. Only active businesses (Step 4) are scored. Remove duplicates and competitors. Keep the best, up to the number wanted.
+Score each lead from 1 to 10: fit (industry, size, location) up to 4; visible need or buying signal up to 3 (2 or more activity signs, or one from the last 3 months, counts); ability to pay up to 2; all chosen contact details found up to 1. Only active businesses (Step 4) are scored. Remove duplicates and competitors. Keep the best, up to the number wanted.
 
 ## Step 7: Outreach drafts
 
