@@ -1,11 +1,11 @@
 ---
 name: find-customers
-description: Given a business website and a target country, work out who the ideal customer is, find real prospects with the published contact details the user picks (email, phone, WhatsApp, social profile, contact form), score them, draft outreach, suggest 10 social media platforms to choose from, and write ready-to-post content for the chosen ones (such as LinkedIn, X, Facebook, Instagram, YouTube) with tactics to reach more people. Use when the user says "find customers", "find leads in <country>", "who should I sell to in <country>", "social media posts for my business", or shares a website and a country and asks for clients or marketing help.
+description: Given a business website and a target country, work out who the ideal customer is, find real prospects that are still active in business, with the published contact details the user picks (email, phone, WhatsApp, social profile, contact form), score them, draft outreach, suggest 10 social media platforms to choose from, and write ready-to-post content for the chosen ones (such as LinkedIn, X, Facebook, Instagram, YouTube) with tactics to reach more people. Use when the user says "find customers", "find leads in <country>", "who should I sell to in <country>", "social media posts for my business", or shares a website and a country and asks for clients or marketing help.
 ---
 
 # Find Customers
 
-Turn a website and a target country into: prospects **with the published contact details the user needs**, outreach drafts, and ready-to-post social media content for the platforms the user picks. Use free public sources first. Never send or publish anything yourself: the user reviews and sends.
+Turn a website and a target country into: **active** prospects **with the published contact details the user needs**, outreach drafts, and ready-to-post social media content for the platforms the user picks. Use free public sources first. Never send or publish anything yourself: the user reviews and sends.
 
 ## Inputs
 
@@ -57,9 +57,16 @@ Collect about **3 times** the number of leads wanted, because many won't publish
 
 **Open each candidate's listing or website** before keeping it. Don't rely on search-result summaries. Record the company website, city, what it does and the source URL.
 
-**B2C:** never list private individuals. Find communities, groups, creators, events and marketplaces where the audience gathers, and use them in Step 7.
+**B2C:** never list private individuals. Find communities, groups, creators, events and marketplaces where the audience gathers, and use them in Step 8.
 
-## Step 4: Find the contact details the user chose
+## Step 4: Check the business is active
+
+Follow [references/activity-check.md](references/activity-check.md). Only suggest businesses that are trading today:
+- **Hard checks:** drop the candidate if the business registry shows it struck off, dissolved, dormant or in liquidation, or its tax registration cancelled; if its website is down, parked or for sale; or if maps show it "permanently closed". If a registry needs a CAPTCHA or login, write "registry not checked" and leave it for the user.
+- **Recent activity:** it needs **at least 2 dated signs from the last 12 months**, each with a link: its own social media posts, job openings, news or new products, trade fair exhibitor listings, recent reviews or replies, registry filings, tenders. A website footer's copyright year doesn't count.
+- Record `last_activity_date` and `activity_evidence`. With only 1 sign, the candidate goes to `leads-incomplete.csv` as "activity unconfirmed". With none in 24 months, drop it.
+
+## Step 5: Find the contact details the user chose
 
 Follow [references/contact-finding.md](references/contact-finding.md). For each candidate, look for every **chosen** contact type in this order of sources:
 1. Company website: contact page, footer, about, privacy policy, terms or imprint, careers, PDF brochures, `mailto:`, `tel:` and `wa.me` links, and WhatsApp chat buttons.
@@ -73,11 +80,11 @@ Record **where** each detail was found (`email_source_url`, `phone_source_url`, 
 
 **Keep going until you have the number of leads wanted with every must-have detail**, or until you've checked 3 times that many candidates. If you fall short, say how many you found and why. Candidates missing a must-have detail go to a separate file with whatever details they do have, so they aren't lost.
 
-## Step 5: Score and clean
+## Step 6: Score and clean
 
-Score each lead from 1 to 10: fit (industry, size, location) up to 4; visible need or buying signal up to 3; ability to pay up to 2; all chosen contact details found up to 1. Remove duplicates, closed businesses and competitors. Keep the best, up to the number wanted.
+Score each lead from 1 to 10: fit (industry, size, location) up to 4; visible need or buying signal up to 3 (activity in the last 3 months counts); ability to pay up to 2; all chosen contact details found up to 1. Only active businesses (Step 4) are scored. Remove duplicates and competitors. Keep the best, up to the number wanted.
 
-## Step 6: Outreach drafts
+## Step 7: Outreach drafts
 
 Group leads into 3–6 segments (by industry or city). For each segment write one sequence, and a **personal first line for each lead** based on something specific from their site or listing:
 - **Email 1:** under 120 words: personal first line, one pain, one outcome, proof if you have any, one soft question.
@@ -87,7 +94,7 @@ Group leads into 3–6 segments (by industry or city). For each segment write on
 
 Write in the outreach language, in the local business tone. Never invent facts about the lead or the business.
 
-## Step 7: Social media posts and reach
+## Step 8: Social media posts and reach
 
 Follow [references/social-posts.md](references/social-posts.md). For **each platform the user chose** in Step 2, write **3 ready-to-post posts**, built from the customer profile's pains. Each post needs: the full text, a visual or video brief, hashtags, and the best day and time in the target country's timezone. Then add:
 - a **reach checklist** for each platform (what each one rewards right now)
@@ -98,12 +105,12 @@ Follow [references/social-posts.md](references/social-posts.md). For **each plat
 
 Save these files, or print each as a titled section where files can't be saved:
 1. `business-and-icp.md`: Steps 1–2.
-2. `leads.csv`: leads with every must-have detail. Columns: `company, website, country, city, industry, contact_name, contact_role, email, email_source_url, phone, phone_source_url, whatsapp, whatsapp_source_url, linkedin_or_social_url, contact_form_url, source_url, score, reason`. Leave a column empty if that detail wasn't chosen or found.
-3. `leads-incomplete.csv`: same columns, for candidates missing a must-have detail.
-4. `outreach.md`: Step 6.
-5. `social-posts.md`: Step 7.
+2. `leads.csv`: leads with every must-have detail. Columns: `company, website, country, city, industry, contact_name, contact_role, email, email_source_url, phone, phone_source_url, whatsapp, whatsapp_source_url, linkedin_or_social_url, contact_form_url, source_url, last_activity_date, activity_evidence, score, reason`. Leave a column empty if that detail wasn't chosen or found.
+3. `leads-incomplete.csv`: same columns, for candidates missing a must-have detail or with activity unconfirmed.
+4. `outreach.md`: Step 7.
+5. `social-posts.md`: Step 8.
 
-End with: leads with every must-have detail against the number wanted, how many have each contact type, the top 5 leads, the next 3 actions, and what you could not check.
+End with: leads with every must-have detail against the number wanted, how many have each contact type, how many candidates were dropped as inactive and why, the top 5 leads, the next 3 actions, and what you could not check.
 
 ## Rules
 
@@ -114,4 +121,5 @@ End with: leads with every must-have detail against the number wanted, how many 
 - **Flag the local law** in the summary. EU/UK (GDPR, PECR): legitimate interest and a clear opt-out. US (CAN-SPAM): a postal address and an unsubscribe link. Canada (CASL): consent is usually needed. India (DPDP Act, and TRAI rules on commercial calls and messages): honour opt-outs, and no WhatsApp or calls to people who haven't agreed. Elsewhere, tell the user to check.
 - **Safe sending:** a separate sending domain, warm-up, and fewer than 30 cold emails a day at first.
 - **WhatsApp and calls:** WhatsApp's business rules require the person's opt-in before you message them. Draft a short call or first-contact message for the user, and send WhatsApp only to people who agreed.
-- **Never invent** leads, emails, numbers, reviews or results.
+- **Active businesses only:** never suggest a lead without the activity evidence from Step 4.
+- **Never invent** leads, emails, numbers, dates, reviews or results.
