@@ -96,6 +96,7 @@ If the user types **`drs-help`** or **"help"**, or starts the skill without a we
 ## Tools
 
 - **Web search** and **page reading** are enough to run this skill.
+- **CloseLark:** if the CloseLark tools (`leads_check`, `leads_add`, `draft_save` and others) are connected, follow [references/closelark.md](references/closelark.md): they replace the lead history and pipeline scripts below, and outreach drafts are saved beside each contact for the user to send.
 - **Scripts:** paths such as `scripts/lead_history.py` are inside this skill's folder. Run them with Python 3.9 or later where a code tool exists (Claude Code, Claude.ai code execution, ChatGPT Code Interpreter).
 - **If a browser tool is available, use it.** Examples: Playwright MCP, Claude in Chrome, ChatGPT agent mode. Use it for pages that need JavaScript or a click to show the contact details: contact pages, directory listings, Facebook and Instagram business profiles.
 - If a page asks for a login, a CAPTCHA or "verify you are human", stop on that page. Ask the user to handle it, or skip it. Never bypass it.
@@ -117,7 +118,7 @@ Read the homepage, plus the pricing, about, product or services, and testimonial
 
 ## Step 3: Find candidates
 
-**First, load the lead history** ([references/lead-history.md](references/lead-history.md)). Never deliver a lead the user has received before, from any earlier run. In Claude Code, run `python scripts/lead_history.py stats`. If it prints `NO_FOLDER`, ask the user which folder to keep the history in, as the guide describes; never choose one yourself. In other tools, ask for the attached `drs-lead-index.md`. Don't read the whole history into the chat; check candidates with `scripts/lead_history.py check` and skip every match.
+**First, load the lead history** ([references/lead-history.md](references/lead-history.md); with CloseLark connected, use its tools instead, as [references/closelark.md](references/closelark.md) says). Never deliver a lead the user has received before, from any earlier run. In Claude Code, run `python scripts/lead_history.py stats`. If it prints `NO_FOLDER`, ask the user which folder to keep the history in, as the guide describes; never choose one yourself. In other tools, ask for the attached `drs-lead-index.md`. Don't read the whole history into the chat; check candidates with `scripts/lead_history.py check` and skip every match.
 
 Collect about **3 times** the number of leads wanted, because many won't publish the contact details the user needs. Use these sources, in the country's language too:
 1. Search: `<industry> companies in <city/country>`, `<industry> manufacturers <city> email`, `<industry> <country> directory`.
@@ -170,6 +171,8 @@ Group leads into 3–6 segments (by industry or city). For each segment write on
 
 Write in the outreach language, in the local business tone. Never invent facts about the lead or the business.
 
+With CloseLark connected, also save each active lead's email 1 with `draft_save`, as [references/closelark.md](references/closelark.md) says.
+
 ## Step 8: Social media posts and reach
 
 Follow [references/social-posts.md](references/social-posts.md). For **each platform the user chose** in Step 2, write **3 ready-to-post posts**, built from the customer profile's pains. Each post needs: the full text, a visual or video brief, hashtags, and the best day and time in the target country's timezone. Then add:
@@ -185,6 +188,8 @@ Save these files, or print each as a titled section where files can't be saved:
 3. `leads-incomplete.csv`: same columns, for candidates missing a must-have detail or with activity unconfirmed.
 4. `outreach.md`: Step 7.
 5. `social-posts.md`: Step 8.
+
+**With CloseLark connected,** record the leads with `leads_add` instead of the next two steps ([references/closelark.md](references/closelark.md)).
 
 **Then update the lead history:** `python scripts/lead_history.py add leads.csv leads-incomplete.csv --run "<website> <country>"`. In tools without a script runner, give the user updated `drs-lead-history.csv` and `drs-lead-index.md` files to save and attach next time.
 

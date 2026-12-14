@@ -198,6 +198,7 @@ Leads with a **timing signal** (hiring for a related role, expansion, funding, a
 - **Active businesses only:** every lead has a live website, your must-have contacts, and at least 1 dated sign of activity from the last 12 months (website updates, registry status, job posts, social posts, news, filings), shown with links. Closed, struck-off or dormant businesses are dropped; anything unclear goes to the incomplete list for you to check.
 - **You choose the contact details:** email, phone, WhatsApp, LinkedIn or social profile, contact form, and which ones a lead must have (email by default). The skill keeps searching until it has the number of leads you asked for with every must-have detail, checking up to 3 times as many companies. It tells you if it falls short.
 - **Published business contact details only.** It never guesses emails, never assumes a phone number is on WhatsApp, never buys or scrapes bulk lists, never scrapes LinkedIn, and never bypasses logins or CAPTCHAs, even with a browser tool.
+- **Works with CloseLark:** if the CloseLark CRM is connected to Claude Code over MCP, the skill keeps your lead history and pipeline there instead of local files, and saves each email draft beside the contact. You review and click Send in CloseLark.
 - **Check the law where you send.** GDPR (EU/UK), CAN-SPAM (US), CASL (Canada), DPDP and TRAI rules (India) and others apply to cold outreach.
 
 ## Roadmap
@@ -208,6 +209,7 @@ Leads with a **timing signal** (hiring for a related role, expansion, funding, a
 - [x] v0.4: lifetime lead history, so no lead is delivered twice
 - [x] v0.5: `drs-similar`, companies like one you name, near it
 - [x] v0.6: sales pipeline, `drs-today`, `drs-reply`, timing signals, decision-makers, social prospecting, social auto-replies
+- [x] v0.7: CloseLark connection: history, pipeline and email drafts in the CloseLark CRM
 - [ ] `drs-offer`, `drs-call`, `drs-proposal`: offer and proof, meeting prep, proposals
 - [ ] `drs-site`: website conversion audit
 - [ ] `weekly-report`: summarise results and suggest next week's actions
