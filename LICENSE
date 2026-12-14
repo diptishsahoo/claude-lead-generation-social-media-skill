@@ -1,21 +1,39 @@
-MIT License
+CloseLark drs plugin - Proprietary License
 
-Copyright (c) 2026 Diptish Ranjan Sahoo
+Copyright (c) 2026 Diptish Ranjan Sahoo. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository and everything in it (the "Software") is the property of the
+copyright holder. It is published so that Claude Code can install it. Being
+able to see or download it does not give you any right to use it beyond what
+this license allows.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Permitted use. You may install the Software in Claude Code and use it only
+   together with an active CloseLark account, for your own business.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Restrictions. Without the copyright holder's prior written permission you
+   may not:
+   a. copy, modify, translate or create derivative works of the Software,
+      except the copy Claude Code makes when it installs it;
+   b. publish, redistribute, sell, rent, sublicense or otherwise share the
+      Software, in whole or in part;
+   c. use the Software, or any part of it, to build, train or offer a product
+      or service that competes with CloseLark;
+   d. remove or change this license or any copyright notice.
+
+3. Versions published earlier under the MIT License stay under that license
+   for those earlier versions only. This license applies to this version and
+   every later version.
+
+4. Termination. Your permission ends automatically if you break this license
+   or your CloseLark account ends. You must then uninstall and delete the
+   Software.
+
+5. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+   NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+For permission requests, contact the copyright holder through the CloseLark
+website.

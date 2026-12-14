@@ -217,8 +217,8 @@ Leads with a **timing signal** (hiring for a related role, expansion, funding, a
 
 ## Contributing
 
-Pull requests are welcome. Keep each skill in its own folder under `skills/`, with a `SKILL.md` that has `name` and `description` in its header. Bump `version` in `.claude-plugin/plugin.json` when you change a skill.
+This plugin is proprietary and doesn't accept outside contributions or pull requests.
 
 ## License
 
-[MIT](LICENSE)
+Proprietary, all rights reserved. You may install and use it only with a CloseLark account; copying, changing, sharing or selling it isn't allowed. See [LICENSE](LICENSE). Versions published before 0.7.1 were under the MIT License.
