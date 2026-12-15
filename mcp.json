@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "closelark": {
+      "type": "streamable-http",
+      "url": "https://app.closelark.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.closelark.com/authorize",
+            "tokenUrl": "https://app.closelark.com/token",
+            "registrationUrl": "https://app.closelark.com/register",
+            "client": { "mode": "dcr" },
+            "baseScopes": ["crm"]
+          }
+        }
+      }
+    }
+  }
+}

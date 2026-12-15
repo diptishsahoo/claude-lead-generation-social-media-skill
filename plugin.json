@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "drs",
+  "version": "0.8.0",
+  "description": "Find customers with the contact details you choose in any country, draft outreach into CloseLark, and write posts for the social platforms you choose.",
+  "author": {
+    "name": "Ezytal Pvt. Ltd.",
+    "email": "support@closelark.com",
+    "url": "https://ezytal.com"
+  },
+  "homepage": "https://app.closelark.com",
+  "repository": "https://github.com/diptishsahoo/claude-lead-generation-social-media-skill",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["lead generation", "prospecting", "crm", "outreach", "social media"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CloseLark",
+        "shortDescription": "Find B2B leads and draft outreach into CloseLark",
+        "longDescription": "Give your website and a country. ChatGPT works out your ideal customer, finds active businesses with published contact details, skips anyone already in your CloseLark lead history, and saves each lead with a first email as a draft. You review and send every email in CloseLark; ChatGPT cannot send anything.",
+        "developerName": "Ezytal Pvt. Ltd.",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://app.closelark.com",
+        "privacyPolicyURL": "https://app.closelark.com/privacy",
+        "termsOfServiceURL": "https://app.closelark.com/terms",
+        "defaultPrompt": [
+          "drs-find yourcompany.com India",
+          "drs-today: what should I follow up today?",
+          "drs-help"
+        ],
+        "brandColor": "#1E2A4A",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

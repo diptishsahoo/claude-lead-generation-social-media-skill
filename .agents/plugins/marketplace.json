@@ -1,0 +1,12 @@
+{
+  "name": "drs",
+  "interface": { "displayName": "CloseLark" },
+  "plugins": [
+    {
+      "name": "drs",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

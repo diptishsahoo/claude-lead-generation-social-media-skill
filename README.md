@@ -55,16 +55,16 @@ Then type `/drs:help`.
 
 ### ChatGPT
 
-1. Create a custom GPT (**Explore GPTs → Create → Configure**).
-2. Under **Knowledge**, upload `SKILL.md`, the 4 files in `references/`, and `scripts/lead_history.py`.
-3. In **Instructions**, paste:
-   > Follow SKILL.md from your knowledge files exactly, and the reference files it points to. Start by asking for the website and target country.
-4. Under **Conversation starters**, add:
-   - `drs-help`
-   - `drs-find`
-   - `drs-leads`
-   - `drs-posts`
-5. Turn on **Web Search** and **Code Interpreter** (for the CSV files). For pages that need clicking, use ChatGPT's agent mode.
+**With CloseLark (recommended).** No files to upload: CloseLark hands ChatGPT this skill when you ask for leads, and stores your lead history, pipeline and drafts.
+
+1. In ChatGPT open [chatgpt.com/plugins](https://chatgpt.com/plugins), click **+** and choose **Add custom MCP server**.
+2. Name it **CloseLark**, set the server URL to `https://app.closelark.com/mcp` and choose **OAuth**. Leave the client fields empty.
+3. Connect it, sign in to CloseLark and click **Allow**.
+4. In a chat with CloseLark turned on, type `drs-find yourcompany.com India` or ask in plain words.
+
+**As a ChatGPT plugin (desktop app).** This repo is also a ChatGPT plugin: `plugin.json`, `mcp.json` and `skills/` bundle the skill with the CloseLark connection. Add the marketplace in `.agents/plugins/marketplace.json` (or run `codex plugin marketplace add diptishsahoo/claude-lead-generation-social-media-skill`), restart the ChatGPT desktop app, and install **CloseLark** from the Plugins Directory.
+
+**Without CloseLark.** Create a custom GPT (**Explore GPTs → Create → Configure**), upload `SKILL.md`, the files in `references/` and `scripts/lead_history.py` under **Knowledge**, paste *Follow SKILL.md from your knowledge files exactly, and the reference files it points to. Start by asking for the website and target country.* into **Instructions**, and turn on **Web Search** and **Code Interpreter**. Each run gives you lead history files to attach next time.
 
 ### Any other AI assistant
 
