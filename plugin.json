@@ -8,7 +8,7 @@
     "email": "support@closelark.com",
     "url": "https://ezytal.com"
   },
-  "homepage": "https://app.closelark.com",
+  "homepage": "https://closelark.com",
   "repository": "https://github.com/diptishsahoo/claude-lead-generation-social-media-skill",
   "license": "SEE LICENSE IN LICENSE",
   "keywords": ["lead generation", "prospecting", "crm", "outreach", "social media"],
@@ -21,9 +21,9 @@
         "developerName": "Ezytal Pvt. Ltd.",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
-        "websiteURL": "https://app.closelark.com",
-        "privacyPolicyURL": "https://app.closelark.com/privacy",
-        "termsOfServiceURL": "https://app.closelark.com/terms",
+        "websiteURL": "https://closelark.com",
+        "privacyPolicyURL": "https://closelark.com/privacy",
+        "termsOfServiceURL": "https://closelark.com/terms",
         "defaultPrompt": [
           "drs-find yourcompany.com India",
           "drs-today: what should I follow up today?",

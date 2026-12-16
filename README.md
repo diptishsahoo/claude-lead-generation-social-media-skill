@@ -58,7 +58,7 @@ Then type `/drs:help`.
 **With CloseLark (recommended).** No files to upload: CloseLark hands ChatGPT this skill when you ask for leads, and stores your lead history, pipeline and drafts.
 
 1. In ChatGPT open [chatgpt.com/plugins](https://chatgpt.com/plugins), click **+** and choose **Add custom MCP server**.
-2. Name it **CloseLark**, set the server URL to `https://app.closelark.com/mcp` and choose **OAuth**. Leave the client fields empty.
+2. Name it **CloseLark**, set the server URL to `https://closelark.com/mcp` and choose **OAuth**. Leave the client fields empty.
 3. Connect it, sign in to CloseLark and click **Allow**.
 4. In a chat with CloseLark turned on, type `drs-find yourcompany.com India` or ask in plain words.
 
